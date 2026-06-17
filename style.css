@@ -1,0 +1,806 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #050b10;
+  font-family: "Segoe UI", monospace;
+  color: #9adbdc;
+}
+
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.panel {
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- LOGO (FIXED AREA) ---------- */
+
+.logo-container {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  opacity: 0.35;
+  transition: opacity 0.4s;
+}
+
+.logo img {
+  width: 120px;
+  filter:
+    brightness(0)
+    invert(67%)
+    sepia(30%)
+    saturate(450%)
+    hue-rotate(140deg)
+    brightness(95%)
+    contrast(90%);
+}
+
+.logo.active {
+  opacity: 0.85;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 360px; /* Добавлено для фиксированной высоты */
+}
+
+/* ---------- FINGERPRINT SCREEN ---------- */
+
+#fingerprint-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* ---------- ОТПЕЧАТОК ---------- */
+
+.fingerprint-wrapper {
+  width: 180px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto; /* Центрируем wrapper */
+}
+
+.fingerprint {
+  width: 100%;
+  cursor: pointer;
+  opacity: 0.85;
+  filter:
+    brightness(0)
+    invert(67%)
+    sepia(30%)
+    saturate(450%)
+    hue-rotate(140deg)
+    brightness(95%)
+    contrast(90%);
+}
+
+.fingerprint-wrapper.scanning {
+  cursor: progress;
+}
+
+/* СКАН-ЛИНИЯ */
+.fingerprint-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(95,208,212,0.9),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fingerprint-wrapper.scanning::after {
+  opacity: 1;
+  animation: scanLine 1.4s linear infinite;
+}
+
+@keyframes scanLine {
+  from { top: 0%; }
+  to { top: 100%; }
+}
+
+/* ---------- ПРОГРЕСС ---------- */
+
+.progress {
+  margin: 12px auto;
+  height: 4px;
+  width: 220px;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #5fd0d4;
+}
+
+/* ---------- ТЕКСТ ---------- */
+
+.status {
+  margin-top: 12px;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  opacity: 0.85;
+  text-align: center;
+  width: 100%;
+}
+
+/* ---------- ЛОГИН ---------- */
+
+.login {
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+
+.login input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: transparent;
+  border: 1px solid rgba(95,208,212,0.4);
+  color: #9adbdc;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.login input::placeholder {
+  color: rgba(154,219,220,0.5);
+}
+
+.login button {
+  width: 60%;
+  padding: 10px;
+  margin: 0 auto;
+  display: block;
+  background: transparent;
+  border: 1px solid #5fd0d4;
+  color: #5fd0d4;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.login button:hover {
+  background: rgba(95,208,212,0.1);
+}
+
+.login input:last-of-type {
+  margin-bottom: 18px;
+}
+
+#userId {
+  text-transform: uppercase;
+}
+
+/* ---------- ACCESS REQUEST ---------- */
+
+.request {
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+
+.request input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: transparent;
+  border: 1px solid rgba(95,208,212,0.4);
+  color: #9adbdc;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.request input::placeholder {
+  color: rgba(154,219,220,0.5);
+}
+
+.request button {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #5fd0d4;
+  color: #5fd0d4;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.request button:hover {
+  background: rgba(95,208,212,0.1);
+}
+
+.secondary {
+  margin: 12px auto 0 auto;
+  font-size: 13px;
+  opacity: 0.6;
+  cursor: pointer;
+  text-align: center;
+}
+
+.secondary:hover {
+  opacity: 1;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 12px;
+  opacity: 0.5;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* ---------- DASHBOARD ---------- */
+
+.dashboard {
+  display: none;  
+  width: 100%;
+}
+
+.dashboard-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.clearance {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+/* ---------- MODULES ---------- */
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.module {
+  border: 1px solid rgba(95,208,212,0.35);
+  padding: 14px;
+  font-size: 13px;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.module h3 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.module p {
+  margin: 0 0 10px 0;
+  opacity: 0.6;
+}
+
+.module span {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+}
+
+.module.locked {
+  opacity: 0.35;
+  border-style: dashed;
+}
+
+/* ---------- TITAN DATABASE ---------- */
+
+.titan-db,
+.titan-profile {
+  display: none;
+  width: 100%;
+}
+
+.titan-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.titan-item {
+  border: 1px solid rgba(95,208,212,0.35);
+  padding: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.titan-item:hover {
+  background: rgba(95,208,212,0.08);
+}
+
+.titan-item h3 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.titan-item span {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+/* ---------- TITAN PROFILE ---------- */
+.titan-profile {
+  display: none;
+  width: 100%;
+  max-height: 80vh; /* Ограничиваем высоту */
+  overflow-y: auto; /* Добавляем вертикальную прокрутку */
+  padding-right: 10px; /* Для скроллбара */
+}
+
+/* Стили для скроллбара */
+.titan-profile::-webkit-scrollbar {
+  width: 8px;
+}
+
+.titan-profile::-webkit-scrollbar-track {
+  background: rgba(0, 20, 30, 0.3);
+}
+
+.titan-profile::-webkit-scrollbar-thumb {
+  background: rgba(95, 208, 212, 0.5);
+  border-radius: 4px;
+}
+
+.titan-profile::-webkit-scrollbar-thumb:hover {
+  background: rgba(95, 208, 212, 0.7);
+}
+
+.titan-info {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* Стили для основной информации титана */
+.titan-basic-info {
+  margin: 15px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.9;
+  background: rgba(0, 20, 30, 0.3);
+  padding: 15px;
+  border: 1px solid rgba(95,208,212,0.2);
+  border-radius: 4px;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(95,208,212,0.1);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.info-label {
+  min-width: 140px;
+  opacity: 0.7;
+  color: #9adbdc;
+  font-weight: bold;
+}
+
+.info-value {
+  color: #5fd0d4;
+  flex: 1;
+}
+
+/* Обновим .back чтобы он всегда был виден */
+.back {
+  margin: 24px 0;
+  font-size: 12px;
+  opacity: 0.6;
+  cursor: pointer;
+  text-align: center;
+  padding: 10px;
+  background: rgba(0, 20, 30, 0.3);
+  border: 1px solid rgba(95,208,212,0.2);
+}
+
+.back:hover {
+  opacity: 1;
+  background: rgba(95,208,212,0.1);
+}
+
+/* ---------- TITAN PHOTO GALLERY ---------- */
+.titan-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.titan-photo-item {
+  position: relative;
+  aspect-ratio: 1 / 1; /* Квадратные фото */
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 2px solid rgba(95,208,212,0.3);
+  transition: all 0.3s ease;
+}
+
+.titan-photo-item:hover {
+  border-color: #5fd0d4;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(95,208,212,0.3);
+}
+
+.titan-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.titan-photo-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Бейдж на фото (если нужно) */
+.photo-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #5fd0d4;
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(95,208,212,0.5);
+}
+
+/* ---------- INTERACTIVE CURSOR ---------- */
+
+button,
+input[type="button"],
+input[type="submit"],
+.fingerprint,
+.module,
+.titan-item,
+.back,
+.secondary {
+  cursor: pointer;
+}
+
+/* ---------- FIELD OPERATIONS ---------- */
+
+.field-ops {
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+
+.ops-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.ops-item {
+  border: 1px solid rgba(95,208,212,0.35);
+  padding: 14px;
+  text-align: center;
+}
+
+.ops-item h3 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.ops-item p {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.ops-item span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ---------- RESEARCH ARCHIVE ---------- */
+
+.research {
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+
+.archive-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.archive-item {
+  border: 1px solid rgba(95,208,212,0.35);
+  padding: 14px;
+  text-align: center;
+}
+
+.archive-item h3 {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.archive-item p {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.archive-item span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.archive-item.restricted {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+/* ---------- LOG OUT ---------- */
+
+.logout {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.logout:hover {
+  opacity: 1;
+}
+
+
+button:focus,
+input:focus {
+  outline: 1px solid rgba(95,208,212,0.6);
+  outline-offset: 2px;
+}
+
+#loginBtn:focus,
+#requestBtn:focus {
+  background: rgba(95,208,212,0.1);
+}
+
+/* ---------- TITAN MEDIA STYLES ---------- */
+
+.titan-media-container {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.titan-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.titan-photo {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid rgba(95,208,212,0.3);
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.titan-photo:hover {
+  transform: scale(1.05);
+  border-color: #5fd0d4;
+}
+
+.titan-video {
+  width: 100%;
+  margin: 15px 0;
+  border: 1px solid rgba(95,208,212,0.3);
+}
+
+.audio-player {
+  margin: 15px 0;
+  width: 100%;
+}
+
+.audio-player audio {
+  width: 100%;
+}
+
+.audio-player .audio-label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+  opacity: 0.7;
+}
+
+.observation-log {
+  background: rgba(0, 20, 30, 0.5);
+  border: 1px solid rgba(95,208,212,0.2);
+  padding: 15px;
+  margin: 15px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.log-entry {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(95,208,212,0.1);
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.log-date {
+  color: #5fd0d4;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.stat-item {
+  background: rgba(0, 20, 30, 0.3);
+  padding: 10px;
+  border: 1px solid rgba(95,208,212,0.2);
+}
+
+.stat-label {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 14px;
+  color: #5fd0d4;
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border: 2px solid #5fd0d4;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.close-lightbox {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: #5fd0d4;
+  font-size: 30px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  z-index: 1001;
+}
+
+/* Модальное окно для видео */
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.video-modal.active {
+  display: flex;
+}
+
+.video-modal video {
+  max-width: 90%;
+  max-height: 90%;
+  border: 2px solid #5fd0d4;
+}
+
+/* Таймер последнего обнаружения */
+.last-detected {
+  margin: 10px 0;
+  padding: 8px;
+  background: rgba(95, 208, 212, 0.1);
+  border: 1px solid rgba(95, 208, 212, 0.3);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Панель управления медиа */
+.media-controls {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  justify-content: center;
+}
+
+.media-btn {
+  background: rgba(95, 208, 212, 0.1);
+  border: 1px solid #5fd0d4;
+  color: #5fd0d4;
+  padding: 5px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.media-btn:hover {
+  background: rgba(95, 208, 212, 0.3);
+}

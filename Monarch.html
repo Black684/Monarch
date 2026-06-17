@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>MONARCH SECURE ACCESS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/Monarch_logo.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+  <div class="screen">
+    <div class="panel">
+      <div class="logo-container">
+        <div class="logo">
+          <img src="img/Monarch_logo.svg" alt="Monarch Logo">
+        </div>
+      </div>
+      <div class="content">
+        <!-- ЭКРАН 1: ОТПЕЧАТОК -->
+        <div id="fingerprint-screen">
+          <div class="fingerprint-wrapper">
+            <img src="img/Touch.svg" class="fingerprint" alt="Fingerprint">
+          </div>
+
+          <div class="progress">
+            <span></span>
+          </div>
+
+          <div class="status">PLACE FINGER TO INITIATE SESSION</div>
+        </div>
+
+        <!-- ЭКРАН 2: ЛОГИН -->
+        <div class="login" id="login-screen">
+          <div class="status">ENTER AUTHORIZATION CREDENTIALS</div>
+
+          <input type="text" id="userId" placeholder="AGENT ID">
+          <input type="password" id="passcode" placeholder="PASSCODE">
+
+          <button id="loginBtn">AUTHORIZE</button>
+
+          <div class="secondary" id="openRequest">
+            REQUEST ACCESS (LEVEL 1 CLEARANCE)
+          </div>
+        </div>
+
+        <!-- ЭКРАН 2.5: ACCESS REQUEST -->
+        <div class="request" id="request-screen">
+          <div class="status">ACCESS REQUEST PROTOCOL</div>
+
+          <input type="text" id="reqId" placeholder="AGENT IDENTIFICATION NUMBER">
+          <input type="text" id="reqDivision" placeholder="DIVISION">
+          <input type="text" id="reqCode" placeholder="AUTHORIZATION CODE">
+
+          <button id="requestBtn">SUBMIT CLEARANCE REQUEST</button>
+
+          <div class="hint">
+            REQUEST WILL BE REVIEWED BY MONARCH SECURITY ADMINISTRATION
+          </div>
+        </div>
+
+
+        <!-- ЭКРАН 3: DASHBOARD -->
+        <div class="dashboard" id="dashboard">
+
+          <div class="dashboard-header">
+            <div class="status">MONARCH INTERNAL NETWORK</div>
+            <div class="clearance">CLEARANCE LEVEL: L1</div>
+          </div>
+
+          <div class="modules">
+
+            <div class="module" id="openTitanDb">
+              <h3>TITAN DATABASE</h3>
+              <p>CLASSIFIED BIOLOGICAL RECORDS</p>
+              <span>ACCESS: LIMITED</span>
+            </div>
+
+            <div class="module" id="openFieldOps">
+              <h3>FIELD OPERATIONS</h3>
+              <p>ACTIVE ZONE MONITORING</p>
+              <span>ACCESS: RESTRICTED</span>
+            </div>
+
+            <div class="module" id="openResearch">
+              <h3>RESEARCH ARCHIVES</h3>
+              <p>MONARCH R&D FILES</p>
+              <span>ACCESS: PARTIAL</span>
+            </div>
+
+            <div class="module locked">
+              <h3>OMEGA PROTOCOL</h3>
+              <p>HIGH-LEVEL SECURITY MODULE</p>
+              <span>ACCESS: DENIED</span>
+            </div>
+
+            <div class="logout" id="logout">
+              LOG OUT
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TITAN DATABASE -->
+        <div class="titan-db" id="titan-db">
+          <div class="status">TITAN DATABASE</div>
+
+          <div class="titan-list">
+            <div class="titan-item" data-titan="godzilla">
+              <h3>GODZILLA</h3>
+              <span>STATUS: ACTIVE</span>
+            </div>
+
+            <div class="titan-item" data-titan="mothra">
+              <h3>MOTHRA</h3>
+              <span>STATUS: DORMANT</span>
+            </div>
+
+            <div class="titan-item" data-titan="kong">
+              <h3>KONG</h3>
+              <span>STATUS: MONITORED</span>
+            </div>
+          </div>
+
+          <div class="back" id="backToDashboard">
+            RETURN TO DASHBOARD
+          </div>
+        </div>
+
+        <!-- TITAN PROFILE -->
+        <div class="titan-profile" id="titan-profile">
+          <div class="status" id="titanName"></div>
+
+          <!-- Основная информация -->
+          <div class="titan-basic-info" id="titanBasicInfo"></div>
+
+          <!-- Детальная информация -->
+          <div class="titan-info" id="titanInfo"></div>
+
+          <!-- Контейнер для медиа (если используете) -->
+          <div class="titan-media-container" id="titanMediaContainer"></div>
+
+          <!-- Кнопка возврата всегда внизу -->
+          <div class="back" id="backToDatabase">
+            RETURN TO DATABASE
+          </div>
+        </div>
+
+        <!-- FIELD OPERATIONS -->
+        <div class="field-ops" id="field-ops">
+          <div class="status">FIELD OPERATIONS</div>
+
+          <div class="ops-list">
+            <div class="ops-item">
+              <h3>OPERATION TRIDENT</h3>
+              <p>LOCATION: TASMAN SEA</p>
+              <span>STATUS: ACTIVE</span>
+            </div>
+
+            <div class="ops-item">
+              <h3>OPERATION SENTINEL</h3>
+              <p>LOCATION: ANTARCTICA OUTPOST</p>
+              <span>STATUS: STANDBY</span>
+            </div>
+
+            <div class="ops-item">
+              <h3>OPERATION BLACK VEIL</h3>
+              <p>LOCATION: HOLLOW EARTH ACCESS</p>
+              <span>STATUS: RESTRICTED</span>
+            </div>
+          </div>
+
+          <div class="back" id="backFromOps">
+            RETURN TO DASHBOARD
+          </div>
+        </div>
+
+        <!-- RESEARCH ARCHIVE -->
+        <div class="research" id="research">
+          <div class="status">RESEARCH ARCHIVE</div>
+
+          <div class="archive-list">
+            <div class="archive-item">
+              <h3>FILE RA-001</h3>
+              <p>SUBJECT: TITAN BIO-REGENERATION</p>
+              <span>CLASSIFICATION: LEVEL 3</span>
+            </div>
+
+            <div class="archive-item">
+              <h3>FILE RA-017</h3>
+              <p>SUBJECT: HOLLOW EARTH ECOSYSTEM</p>
+              <span>CLASSIFICATION: LEVEL 4</span>
+            </div>
+
+            <div class="archive-item">
+              <h3>FILE RA-042</h3>
+              <p>SUBJECT: ALPHA CALL PHENOMENON</p>
+              <span>CLASSIFICATION: LEVEL 5</span>
+            </div>
+
+            <div class="archive-item restricted">
+              <h3>FILE RA-███</h3>
+              <p>SUBJECT: REDACTED</p>
+              <span>CLASSIFICATION: BLACK</span>
+            </div>
+          </div>
+
+          <div class="back" id="backFromResearch">
+            RETURN TO DASHBOARD
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Добавьте это перед закрывающим тегом body -->
+  <div id="notification"
+    style="display: none; position: fixed; top: 20px; right: 20px; background: rgba(0,0,0,0.8); border: 1px solid #5fd0d4; padding: 15px; color: #5fd0d4; z-index: 1000; max-width: 300px;">
+    <div id="notificationText"></div>
+  </div>
+
+  <script>
+    // Функция для уведомлений
+    function showNotification(message) {
+      const notification = document.getElementById('notification');
+      const notificationText = document.getElementById('notificationText');
+
+      notificationText.textContent = message;
+      notification.style.display = 'block';
+
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
